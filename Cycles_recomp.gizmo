@@ -1,0 +1,775 @@
+#! C:/Program Files/Nuke15.1v2/nuke-15.1.2.dll -nx
+version 15.1 v2
+Gizmo {
+ label viewlayer
+ addUserKnob {20 tab_Diffuse l Diffuse}
+ addUserKnob {26 div_diff_dir l "Diffuse Direct"}
+ addUserKnob {41 diff_dir_white l gain T Grade_diff_dir.white}
+ addUserKnob {41 diff_dir_multiply l multiply T Grade_diff_dir.multiply}
+ addUserKnob {41 diff_dir_add l offset T Grade_diff_dir.add}
+ addUserKnob {41 diff_dir_gamma l gamma T Grade_diff_dir.gamma}
+ addUserKnob {41 diff_dir_blackpoint l blackpoint T Grade_diff_dir.blackpoint}
+ addUserKnob {41 diff_dir_mix l mix T Grade_diff_dir.mix}
+ addUserKnob {26 div_diff_ind l "Diffuse Indirect"}
+ addUserKnob {41 diff_ind_white l gain T Grade_diff_ind.white}
+ addUserKnob {41 diff_ind_multiply l multiply T Grade_diff_ind.multiply}
+ addUserKnob {41 diff_ind_add l offset T Grade_diff_ind.add}
+ addUserKnob {41 diff_ind_gamma l gamma T Grade_diff_ind.gamma}
+ addUserKnob {41 diff_ind_blackpoint l blackpoint T Grade_diff_ind.blackpoint}
+ addUserKnob {41 diff_ind_mix l mix T Grade_diff_ind.mix}
+ addUserKnob {26 div_diff_col l "Diffuse Color"}
+ addUserKnob {41 diff_col_white l gain T Grade_diff_col.white}
+ addUserKnob {41 diff_col_multiply l multiply T Grade_diff_col.multiply}
+ addUserKnob {41 diff_col_add l offset T Grade_diff_col.add}
+ addUserKnob {41 diff_col_gamma l gamma T Grade_diff_col.gamma}
+ addUserKnob {41 diff_col_blackpoint l blackpoint T Grade_diff_col.blackpoint}
+ addUserKnob {41 diff_col_mix l mix T Grade_diff_col.mix}
+ addUserKnob {20 tab_Glossy l Glossy}
+ addUserKnob {26 div_gloss_dir l "Glossy Direct"}
+ addUserKnob {41 gloss_dir_white l gain T Grade_gloss_dir.white}
+ addUserKnob {41 gloss_dir_multiply l multiply T Grade_gloss_dir.multiply}
+ addUserKnob {41 gloss_dir_add l offset T Grade_gloss_dir.add}
+ addUserKnob {41 gloss_dir_gamma l gamma T Grade_gloss_dir.gamma}
+ addUserKnob {41 gloss_dir_blackpoint l blackpoint T Grade_gloss_dir.blackpoint}
+ addUserKnob {41 gloss_dir_mix l mix T Grade_gloss_dir.mix}
+ addUserKnob {26 div_gloss_ind l "Glossy Indirect"}
+ addUserKnob {41 gloss_ind_white l gain T Grade_gloss_ind.white}
+ addUserKnob {41 gloss_ind_multiply l multiply T Grade_gloss_ind.multiply}
+ addUserKnob {41 gloss_ind_add l offset T Grade_gloss_ind.add}
+ addUserKnob {41 gloss_ind_gamma l gamma T Grade_gloss_ind.gamma}
+ addUserKnob {41 gloss_ind_blackpoint l blackpoint T Grade_gloss_ind.blackpoint}
+ addUserKnob {41 gloss_ind_mix l mix T Grade_gloss_ind.mix}
+ addUserKnob {26 div_gloss_col l "Glossy Color"}
+ addUserKnob {41 gloss_col_white l gain T Grade_gloss_col.white}
+ addUserKnob {41 gloss_col_multiply l multiply T Grade_gloss_col.multiply}
+ addUserKnob {41 gloss_col_add l offset T Grade_gloss_col.add}
+ addUserKnob {41 gloss_col_gamma l gamma T Grade_gloss_col.gamma}
+ addUserKnob {41 gloss_col_blackpoint l blackpoint T Grade_gloss_col.blackpoint}
+ addUserKnob {41 gloss_col_mix l mix T Grade_gloss_col.mix}
+ addUserKnob {20 tab_ao l AO}
+ addUserKnob {41 ao_mix l "AO mix" T Multiply_AO.mix}
+ addUserKnob {20 tab_output l Output}
+ addUserKnob {41 view_output l view T Switch_output.which}
+ addUserKnob {26 help_view l "" +STARTLINE T "0 = rebuild   1 = original Combined   2 = difference"}
+ addUserKnob {41 residual l "recover residual" T Residual_gate.value}
+}
+ Input {
+  inputs 0
+  name EXR
+  xpos 946
+ }
+ Dot {
+  name Dot8
+  xpos 980
+  ypos 30
+ }
+set N63bf4000 [stack 0]
+ Dot {
+  name Dot16
+  xpos 1854
+  ypos 30
+ }
+add_layer {ViewLayer_Combined ViewLayer_Combined.red ViewLayer_Combined.green ViewLayer_Combined.blue ViewLayer_Combined.alpha}
+ Shuffle {
+  in ViewLayer_Combined
+  name Shuffle_combined
+  label ViewLayer_Combined
+  xpos 1820
+  ypos 336
+ }
+ Dot {
+  name Dot3
+  xpos 1854
+  ypos 382
+ }
+set N63bd4c00 [stack 0]
+ Dot {
+  name Dot4
+  xpos 1694
+  ypos 382
+ }
+push $N63bd4c00
+ Dot {
+  name Dot6
+  xpos 1515
+  ypos 382
+ }
+push $N63bd4c00
+ Dot {
+  name Dot7
+  xpos 1646
+  ypos 382
+ }
+push $N63bf4000
+ Dot {
+  name Dot10
+  xpos 1714
+  ypos 30
+ }
+add_layer {ViewLayer_GlossCol ViewLayer_GlossCol.red ViewLayer_GlossCol.green ViewLayer_GlossCol.blue}
+ Shuffle {
+  in ViewLayer_GlossCol
+  name Neutral_gloss_col
+  label ViewLayer_GlossCol
+  xpos 1680
+  ypos 168
+ }
+ Dot {
+  name Dot43
+  xpos 1714
+  ypos 198
+ }
+ Dot {
+  name Dot44
+  xpos 1629
+  ypos 198
+ }
+push $N63bf4000
+ Dot {
+  name Dot11
+  xpos 1574
+  ypos 30
+ }
+add_layer {ViewLayer_GlossInd ViewLayer_GlossInd.red ViewLayer_GlossInd.green ViewLayer_GlossInd.blue}
+ Shuffle {
+  in ViewLayer_GlossInd
+  name Neutral_gloss_ind
+  label ViewLayer_GlossInd
+  xpos 1540
+  ypos 84
+ }
+ Dot {
+  name Dot47
+  xpos 1574
+  ypos 114
+ }
+ Dot {
+  name Dot48
+  xpos 1524
+  ypos 114
+ }
+push $N63bf4000
+ Dot {
+  name Dot12
+  xpos 1434
+  ypos 30
+ }
+add_layer {ViewLayer_GlossDir ViewLayer_GlossDir.red ViewLayer_GlossDir.green ViewLayer_GlossDir.blue}
+ Shuffle {
+  in ViewLayer_GlossDir
+  name Neutral_gloss_dir
+  label ViewLayer_GlossDir
+  xpos 1400
+  ypos 84
+ }
+ Dot {
+  name Dot45
+  xpos 1434
+  ypos 114
+ }
+ Dot {
+  name Dot46
+  xpos 1484
+  ypos 114
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  output rgb
+  name NeutralPlus_gloss_ind
+  xpos 1470
+  ypos 168
+ }
+ Dot {
+  name Dot41
+  xpos 1504
+  ypos 198
+ }
+ Dot {
+  name Dot42
+  xpos 1589
+  ypos 198
+ }
+ Merge2 {
+  inputs 2
+  operation multiply
+  output rgb
+  name NeutralMult_Glossy
+  xpos 1575
+  ypos 252
+ }
+ Dot {
+  name Dot39
+  xpos 1609
+  ypos 282
+ }
+ Dot {
+  name Dot40
+  xpos 1419
+  ypos 282
+ }
+push $N63bf4000
+ Dot {
+  name Dot13
+  xpos 1294
+  ypos 30
+ }
+add_layer {ViewLayer_DiffCol ViewLayer_DiffCol.red ViewLayer_DiffCol.green ViewLayer_DiffCol.blue}
+ Shuffle {
+  in ViewLayer_DiffCol
+  name Neutral_diff_col
+  label ViewLayer_DiffCol
+  xpos 1260
+  ypos 168
+ }
+ Dot {
+  name Dot51
+  xpos 1294
+  ypos 198
+ }
+ Dot {
+  name Dot52
+  xpos 1209
+  ypos 198
+ }
+push $N63bf4000
+ Dot {
+  name Dot14
+  xpos 1154
+  ypos 30
+ }
+add_layer {ViewLayer_DiffInd ViewLayer_DiffInd.red ViewLayer_DiffInd.green ViewLayer_DiffInd.blue}
+ Shuffle {
+  in ViewLayer_DiffInd
+  name Neutral_diff_ind
+  label ViewLayer_DiffInd
+  xpos 1120
+  ypos 84
+ }
+ Dot {
+  name Dot55
+  xpos 1154
+  ypos 114
+ }
+ Dot {
+  name Dot56
+  xpos 1104
+  ypos 114
+ }
+push $N63bf4000
+ Dot {
+  name Dot15
+  xpos 1014
+  ypos 30
+ }
+add_layer {ViewLayer_DiffDir ViewLayer_DiffDir.red ViewLayer_DiffDir.green ViewLayer_DiffDir.blue}
+ Shuffle {
+  in ViewLayer_DiffDir
+  name Neutral_diff_dir
+  label ViewLayer_DiffDir
+  xpos 980
+  ypos 84
+ }
+ Dot {
+  name Dot53
+  xpos 1014
+  ypos 114
+ }
+ Dot {
+  name Dot54
+  xpos 1064
+  ypos 114
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  output rgb
+  name NeutralPlus_diff_ind
+  xpos 1050
+  ypos 168
+ }
+ Dot {
+  name Dot49
+  xpos 1084
+  ypos 198
+ }
+ Dot {
+  name Dot50
+  xpos 1169
+  ypos 198
+ }
+ Merge2 {
+  inputs 2
+  operation multiply
+  output rgb
+  name NeutralMult_Diffuse
+  xpos 1155
+  ypos 252
+ }
+ Dot {
+  name Dot37
+  xpos 1189
+  ypos 282
+ }
+ Dot {
+  name Dot38
+  xpos 1379
+  ypos 282
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  output rgb
+  name NeutralSum_Glossy
+  xpos 1365
+  ypos 336
+ }
+ Dot {
+  name Dot35
+  xpos 1399
+  ypos 366
+ }
+ Dot {
+  name Dot36
+  xpos 1606
+  ypos 366
+ }
+ Merge2 {
+  inputs 2
+  operation minus
+  output rgb
+  name Residual
+  xpos 1592
+  ypos 436
+ }
+ Multiply {
+  channels rgb
+  value 0
+  name Residual_gate
+  xpos 1592
+  ypos 520
+ }
+ Dot {
+  name Dot33
+  xpos 1626
+  ypos 550
+ }
+ Dot {
+  name Dot34
+  xpos 1156
+  ypos 550
+ }
+push $N63bf4000
+ Dot {
+  name Dot17
+  xpos 874
+  ypos 30
+ }
+add_layer {ViewLayer_AO ViewLayer_AO.red ViewLayer_AO.green ViewLayer_AO.blue}
+ Shuffle {
+  in ViewLayer_AO
+  name Shuffle_ao
+  label ViewLayer_AO
+  xpos 840
+  ypos 436
+ }
+ Dot {
+  name Dot59
+  xpos 874
+  ypos 466
+ }
+ Dot {
+  name Dot60
+  xpos 666
+  ypos 466
+ }
+push $N63bf4000
+ Dot {
+  name Dot18
+  xpos 734
+  ypos 30
+ }
+ Shuffle {
+  in ViewLayer_GlossCol
+  name Shuffle_gloss_col
+  label ViewLayer_GlossCol
+  xpos 700
+  ypos 168
+ }
+ Grade {
+  black_clamp false
+  name Grade_gloss_col
+  xpos 700
+  ypos 252
+ }
+ Dot {
+  name Dot67
+  xpos 734
+  ypos 282
+ }
+ Dot {
+  name Dot68
+  xpos 649
+  ypos 282
+ }
+push $N63bf4000
+ Dot {
+  name Dot19
+  xpos 594
+  ypos 30
+ }
+ Shuffle {
+  in ViewLayer_GlossInd
+  name Shuffle_gloss_ind
+  label ViewLayer_GlossInd
+  xpos 560
+  ypos 84
+ }
+ Grade {
+  black_clamp false
+  name Grade_gloss_ind
+  xpos 560
+  ypos 168
+ }
+ Dot {
+  name Dot71
+  xpos 594
+  ypos 198
+ }
+ Dot {
+  name Dot72
+  xpos 544
+  ypos 198
+ }
+push $N63bf4000
+ Dot {
+  name Dot20
+  xpos 454
+  ypos 30
+ }
+ Shuffle {
+  in ViewLayer_GlossDir
+  name Shuffle_gloss_dir
+  label ViewLayer_GlossDir
+  xpos 420
+  ypos 84
+ }
+ Grade {
+  black_clamp false
+  name Grade_gloss_dir
+  xpos 420
+  ypos 168
+ }
+ Dot {
+  name Dot69
+  xpos 454
+  ypos 198
+ }
+ Dot {
+  name Dot70
+  xpos 504
+  ypos 198
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  output rgb
+  name Plus_gloss_ind
+  xpos 490
+  ypos 252
+ }
+ Dot {
+  name Dot65
+  xpos 524
+  ypos 282
+ }
+ Dot {
+  name Dot66
+  xpos 609
+  ypos 282
+ }
+ Merge2 {
+  inputs 2
+  operation multiply
+  output rgb
+  name Multiply_Glossy
+  xpos 595
+  ypos 336
+ }
+ Dot {
+  name Dot63
+  xpos 629
+  ypos 366
+ }
+ Dot {
+  name Dot64
+  xpos 439
+  ypos 366
+ }
+push $N63bf4000
+ Dot {
+  name Dot21
+  xpos 314
+  ypos 30
+ }
+ Shuffle {
+  in ViewLayer_DiffCol
+  name Shuffle_diff_col
+  label ViewLayer_DiffCol
+  xpos 280
+  ypos 168
+ }
+ Grade {
+  black_clamp false
+  name Grade_diff_col
+  xpos 280
+  ypos 252
+ }
+ Dot {
+  name Dot75
+  xpos 314
+  ypos 282
+ }
+ Dot {
+  name Dot76
+  xpos 229
+  ypos 282
+ }
+push $N63bf4000
+ Dot {
+  name Dot22
+  xpos 174
+  ypos 30
+ }
+ Shuffle {
+  in ViewLayer_DiffInd
+  name Shuffle_diff_ind
+  label ViewLayer_DiffInd
+  xpos 140
+  ypos 84
+ }
+ Grade {
+  black_clamp false
+  name Grade_diff_ind
+  xpos 140
+  ypos 168
+ }
+ Dot {
+  name Dot79
+  xpos 174
+  ypos 198
+ }
+ Dot {
+  name Dot80
+  xpos 124
+  ypos 198
+ }
+push $N63bf4000
+ Dot {
+  name Dot23
+  xpos 34
+  ypos 30
+ }
+ Shuffle {
+  in ViewLayer_DiffDir
+  name Shuffle_diff_dir
+  label ViewLayer_DiffDir
+  xpos 0
+  ypos 84
+ }
+ Grade {
+  black_clamp false
+  name Grade_diff_dir
+  xpos 0
+  ypos 168
+ }
+ Dot {
+  name Dot77
+  xpos 34
+  ypos 198
+ }
+ Dot {
+  name Dot78
+  xpos 84
+  ypos 198
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  output rgb
+  name Plus_diff_ind
+  xpos 70
+  ypos 252
+ }
+ Dot {
+  name Dot73
+  xpos 104
+  ypos 282
+ }
+ Dot {
+  name Dot74
+  xpos 189
+  ypos 282
+ }
+ Merge2 {
+  inputs 2
+  operation multiply
+  output rgb
+  name Multiply_Diffuse
+  xpos 175
+  ypos 336
+ }
+ Dot {
+  name Dot61
+  xpos 209
+  ypos 366
+ }
+ Dot {
+  name Dot62
+  xpos 399
+  ypos 366
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  output rgb
+  name Plus_Glossy
+  xpos 385
+  ypos 436
+ }
+ Dot {
+  name Dot57
+  xpos 419
+  ypos 466
+ }
+ Dot {
+  name Dot58
+  xpos 626
+  ypos 466
+ }
+ Merge2 {
+  inputs 2
+  operation multiply
+  output rgb
+  mix 0
+  name Multiply_AO
+  xpos 612
+  ypos 520
+ }
+ Dot {
+  name Dot31
+  xpos 646
+  ypos 550
+ }
+ Dot {
+  name Dot32
+  xpos 1116
+  ypos 550
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  output rgb
+  name Plus_residual
+  xpos 1102
+  ypos 604
+ }
+ Dot {
+  name Dot26
+  xpos 1136
+  ypos 634
+ }
+set N63c24800 [stack 0]
+ Dot {
+  name Dot28
+  xpos 1475
+  ypos 634
+ }
+ Merge2 {
+  inputs 2
+  operation difference
+  output rgb
+  name Difference
+  xpos 1461
+  ypos 688
+ }
+ Dot {
+  name Dot29
+  xpos 1495
+  ypos 718
+ }
+ Dot {
+  name Dot30
+  xpos 1521
+  ypos 718
+ }
+push $N63bd4c00
+ Dot {
+  name Dot5
+  xpos 1495
+  ypos 382
+ }
+push $N63c24800
+ Dot {
+  name Dot27
+  xpos 1468
+  ypos 634
+ }
+ Switch {
+  inputs 3
+  name Switch_output
+  xpos 1461
+  ypos 772
+ }
+ Dot {
+  name Dot24
+  xpos 1495
+  ypos 802
+ }
+ Dot {
+  name Dot25
+  xpos 1515
+  ypos 802
+ }
+push $N63bf4000
+ Dot {
+  name Dot9
+  xpos 1475
+  ypos 30
+ }
+ Copy {
+  inputs 2
+  from0 rgba.red
+  to0 rgba.red
+  from1 rgba.green
+  to1 rgba.green
+  from2 rgba.blue
+  to2 rgba.blue
+  name Copy_rgb
+  xpos 1461
+  ypos 856
+ }
+ Dot {
+  name Dot1
+  xpos 1495
+  ypos 886
+ }
+ Dot {
+  name Dot2
+  xpos 1654
+  ypos 886
+ }
+ Copy {
+  inputs 2
+  from0 rgba.alpha
+  to0 rgba.alpha
+  name Copy_alpha
+  xpos 1640
+  ypos 940
+ }
+ Output {
+  name Output1
+  xpos 1640
+  ypos 1008
+ }
+end_group
